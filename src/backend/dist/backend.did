@@ -1,0 +1,20 @@
+type UserRole = 
+ variant {
+   athlete;
+   coach;
+ };
+type User = 
+ record {
+   createdAt: int;
+   email: text;
+   id: nat;
+   role: UserRole;
+ };
+service : {
+  getUsers: () -> (vec User) query;
+  registerUser: (email: text, role: UserRole) ->
+   (variant {
+      err: text;
+      ok: nat;
+    });
+}
